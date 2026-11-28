@@ -155,7 +155,7 @@ const G = [["A2","She has lived here ___ 2015.","since",["for","from","during"]]
   const CACHE = new Map();
   function question(seed, n) {
     const key = seed + ':' + n;
-    if (!CACHE.has(key)) { if (CACHE.size > 50) CACHE.clear(); CACHE.set(key, build(seed, n)); }
+    if (!CACHE.has(key)) { if (CACHE.size > 50) CACHE.clear(); CACHE.set(key, Object.assign(build(seed, n), { time: 60 })); }
     return CACHE.get(key);
   }
   const ORDERS = new Map();
@@ -339,7 +339,7 @@ function vLobby() {
     <button data-a="solo" style="width:100%">Antrenmana başla</button></div>
   <div class="card"><h2>Kurallar</h2><ul class="rules">
     <li>Maç 10 soru sürer: kelime anlamı, Türkçe → İngilizce, cümle tamamlama ve dilbilgisi. Sorular yaklaşık 3.000 kelimelik Oxford A2–B2 listesinden ve 80 dilbilgisi cümlesinden her maçta rastgele seçilir.</li>
-    <li>Süre seviyeye göre değişir: kelime soruları 15–25 sn, cümle ve dilbilgisi soruları 25–35 sn.</li>
+    <li>Her soru için süre 1 dakikadır.</li>
     <li>Doğru cevabı ilk veren 1 puan alır. Yanlış cevap verirsen o soruda hakkın biter.</li>
   </ul></div>`;
 }
